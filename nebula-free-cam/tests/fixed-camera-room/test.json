@@ -1,0 +1,119 @@
+{
+ "harness": 1,
+ "name": "fixed-camera-room",
+ "about": "In a room the game films from one spot, the right stick held over moves nothing",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "PhantomGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "save": {
+  "spin": true
+ },
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 60,
+   "controller": {
+    "number": 1,
+    "frames": 6,
+    "left": [
+     0,
+     0.6
+    ]
+   }
+  },
+  {
+   "at": 110,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -99980,
+     -71607,
+     10998
+    ]
+   ],
+   "fact": "m110"
+  },
+  {
+   "at": 115,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -99980,
+     -71607,
+     10998
+    ]
+   ],
+   "fact": "m115"
+  },
+  {
+   "at": 175,
+   "picture": "p175"
+  },
+  {
+   "at": 180,
+   "controller": {
+    "number": 1,
+    "frames": 120,
+    "right": [
+     1,
+     0.4
+    ]
+   }
+  },
+  {
+   "at": 295,
+   "picture": "p295"
+  },
+  {
+   "at": 320,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 13,
+   "when": "all",
+   "frames": [
+    170,
+    315
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ]
+}

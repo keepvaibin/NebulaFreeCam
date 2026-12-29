@@ -1,0 +1,428 @@
+{
+ "harness": 1,
+ "name": "hungry-luma",
+ "about": "A Hungry Luma is fed until it changes, with no pointer",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 3
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 20,
+   "call": "MR::addStarPiece",
+   "signature": "void(int)",
+   "args": [
+    90
+   ],
+   "fact": "bits"
+  },
+  {
+   "at": 200,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 224,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 248,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 272,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 296,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 320,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 344,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 368,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 392,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 416,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 440,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 464,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 488,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 512,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 536,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 560,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 584,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 608,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 632,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 690,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -19150.1,
+     -21062.6,
+     -16506.4
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 740,
+   "controller": {
+    "number": 1,
+    "frames": 3,
+    "hold": [
+     "RS"
+    ]
+   }
+  },
+  {
+   "at": 800,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0.9,
+     0.43
+    ]
+   }
+  },
+  {
+   "at": 960,
+   "controller": {
+    "number": 1,
+    "frames": 330,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 1480,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1510,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1540,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1570,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1600,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1630,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1660,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1690,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1720,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1750,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1780,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 1080,
+   "picture": "p1080"
+  },
+  {
+   "at": 1410,
+   "picture": "p1410"
+  },
+  {
+   "at": 1770,
+   "picture": "p1770"
+  },
+  {
+   "at": 1800,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "mark",
+   "is": 1,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:TicoFat#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

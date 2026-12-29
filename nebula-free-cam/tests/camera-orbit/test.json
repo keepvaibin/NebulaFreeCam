@@ -1,0 +1,100 @@
+{
+ "harness": 1,
+ "name": "camera-orbit",
+ "about": "The right stick turns the camera round the player, and nothing else happens",
+ "mods": [
+  {
+   "path": "../.."
+  }
+ ],
+ "stage": {
+  "name": "EggStarGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 30,
+   "look": [
+    4,
+    0
+   ],
+   "frames": 100
+  },
+  {
+   "at": 90,
+   "picture": "turn2"
+  },
+  {
+   "at": 140,
+   "stick": [
+    0,
+    1
+   ],
+   "frames": 60
+  },
+  {
+   "at": 170,
+   "picture": "run"
+  },
+  {
+   "at": 200,
+   "look": [
+    0,
+    3
+   ],
+   "frames": 40
+  },
+  {
+   "at": 245,
+   "look": [
+    0,
+    -3
+   ],
+   "frames": 80
+  },
+  {
+   "at": 330,
+   "picture": "high"
+  },
+  {
+   "at": 340,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    40,
+    300
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 0,
+   "when": "all"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ]
+}

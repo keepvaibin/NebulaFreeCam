@@ -1,0 +1,178 @@
+{
+ "harness": 1,
+ "name": "camera-first-person",
+ "about": "D-Pad Up goes into first person and out again, and the look stays where it was",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "EggStarGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 20,
+   "controller": {
+    "number": 1,
+    "frames": 2,
+    "right": [
+     0.4,
+     0
+    ]
+   }
+  },
+  {
+   "at": 80,
+   "controller": {
+    "number": 1,
+    "frames": 20,
+    "right": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 110,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "UP"
+    ]
+   }
+  },
+  {
+   "at": 170,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "right": [
+     1,
+     0.0
+    ]
+   }
+  },
+  {
+   "at": 230,
+   "controller": {
+    "number": 1,
+    "frames": 20,
+    "right": [
+     0,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 270,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "DOWN"
+    ]
+   }
+  },
+  {
+   "at": 340,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "UP"
+    ]
+   }
+  },
+  {
+   "at": 400,
+   "controller": {
+    "number": 1,
+    "frames": 30,
+    "right": [
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 450,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 250,
+   "picture": "p250"
+  },
+  {
+   "at": 400,
+   "picture": "p400"
+  },
+  {
+   "at": 550,
+   "picture": "p550"
+  },
+  {
+   "at": 560,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 4,
+   "when": "any"
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    300,
+    330
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

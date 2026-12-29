@@ -1,0 +1,91 @@
+{
+ "harness": 1,
+ "name": "camera-planet",
+ "about": "A walk round a small planet: the camera stays ours and up stays up",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off",
+    "follow": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 4,
+   "look": [
+    0.6,
+    0
+   ],
+   "frames": 3
+  },
+  {
+   "at": 20,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -4853,
+     -25900,
+     -17704
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 60,
+   "stick": [
+    0,
+    1
+   ],
+   "frames": 530
+  },
+  {
+   "at": 240,
+   "picture": "p240"
+  },
+  {
+   "at": 392,
+   "picture": "p392"
+  },
+  {
+   "at": 582,
+   "picture": "p582"
+  },
+  {
+   "at": 600,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ]
+}

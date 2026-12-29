@@ -1,0 +1,445 @@
+{
+  "format": "1.2",
+  "id": "nebula-free-cam",
+  "version": "1.0.0",
+  "name": "Nebula Free Cam",
+  "summary": "A free camera that turns with gravity, Star Bits that fly to you, and no pointer needed.",
+  "icon": "media/icon.png",
+  "authors": [
+    "keepvaibin"
+  ],
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/keepvaibin/NebulaFreeCam",
+    "issues": "https://github.com/keepvaibin/NebulaFreeCam/issues"
+  },
+  "game": {
+    "id": "RMG",
+    "regions": [
+      "RMGE01",
+      "RMGP01",
+      "RMGJ01",
+      "RMGK01"
+    ]
+  },
+  "nebula": ">=2.0.1",
+  "options": [
+    {
+      "key": "mouse_sensitivity",
+      "kind": "number",
+      "name": "Mouse Sensitivity",
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1,
+      "default": 1,
+      "display": "slider",
+      "section": "Camera",
+      "help": "How far the camera turns when you move the mouse."
+    },
+    {
+      "key": "pad_sensitivity",
+      "kind": "number",
+      "name": "Controller Sensitivity",
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1,
+      "default": 1,
+      "display": "slider",
+      "section": "Camera",
+      "help": "How fast a controller turns the camera."
+    },
+    {
+      "key": "touch_sensitivity",
+      "kind": "number",
+      "name": "Touch Sensitivity",
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1,
+      "default": 1,
+      "display": "slider",
+      "section": "Camera",
+      "help": "How far the camera turns when you drag a finger across the screen."
+    },
+    {
+      "key": "invert_x",
+      "kind": "toggle",
+      "name": "Invert Horizontal",
+      "default": false,
+      "section": "Camera",
+      "help": "Swaps left and right when you look around."
+    },
+    {
+      "key": "invert_y",
+      "kind": "toggle",
+      "name": "Invert Vertical",
+      "default": false,
+      "section": "Camera",
+      "help": "Swaps up and down when you look around."
+    },
+    {
+      "key": "follow",
+      "kind": "choice",
+      "name": "Auto-Follow Assist",
+      "values": [
+        "off",
+        "subtle",
+        "classic"
+      ],
+      "value_names": {
+        "off": "Off",
+        "subtle": "Subtle",
+        "classic": "Classic"
+      },
+      "default": "subtle",
+      "section": "Camera",
+      "help": "Slowly turns the camera behind you while you run. It always follows when you swim, fly or slide."
+    },
+    {
+      "key": "steady_jumps",
+      "kind": "toggle",
+      "name": "Steady Jumps",
+      "default": true,
+      "section": "Camera",
+      "help": "Keeps the camera from bobbing up and down on normal jumps."
+    },
+    {
+      "key": "zoom_fov",
+      "kind": "toggle",
+      "name": "Dynamic Field of View",
+      "default": true,
+      "section": "Camera",
+      "help": "Widens the view a little when you zoom out."
+    },
+    {
+      "key": "take_over",
+      "kind": "toggle",
+      "name": "Take Over Fixed Cameras",
+      "default": true,
+      "section": "Camera",
+      "help": "Lets you look around in open areas where the game uses a fixed camera. Turn it off to keep the game's camera there."
+    },
+    {
+      "key": "zoom",
+      "kind": "choice",
+      "name": "Default Zoom",
+      "values": [
+        "close",
+        "normal",
+        "far"
+      ],
+      "value_names": {
+        "close": "Close",
+        "normal": "Normal",
+        "far": "Far"
+      },
+      "default": "normal",
+      "section": "Zoom & Controls",
+      "help": "How far back the camera is when you start."
+    },
+    {
+      "key": "zoom_pips",
+      "kind": "choice",
+      "name": "Zoom Indicator",
+      "values": [
+        "fade",
+        "off"
+      ],
+      "value_names": {
+        "fade": "Auto-Fade",
+        "off": "Off"
+      },
+      "default": "fade",
+      "section": "Zoom & Controls",
+      "help": "Shows three small dots when you change the zoom."
+    },
+    {
+      "key": "single_stick",
+      "kind": "choice",
+      "name": "Single-Stick / No Right-Stick Mode",
+      "values": [
+        "off",
+        "hold_c",
+        "dpad_orbit",
+        "gyro"
+      ],
+      "value_names": {
+        "off": "Off",
+        "hold_c": "Hold C + Stick",
+        "dpad_orbit": "D-Pad Orbit",
+        "gyro": "Gyro Orbit"
+      },
+      "default": "off",
+      "section": "Zoom & Controls",
+      "help": "Look around with C and the stick, with the D-Pad (hold C and press Up or Down to look up or down), or by turning the controller. Press C twice to zoom."
+    },
+    {
+      "key": "zoom_cycle",
+      "kind": "key",
+      "name": "Cycle Zoom",
+      "default": {
+        "keyboard": "mouse:middle",
+        "pad": "pointer_recenter"
+      },
+      "section": "Zoom & Controls",
+      "help": "Switches between Close, Normal and Far. On a touchscreen or Wii Remote, press C twice."
+    },
+    {
+      "key": "recenter_enabled",
+      "kind": "toggle",
+      "name": "Recenter Button",
+      "default": false,
+      "section": "Zoom & Controls",
+      "help": "Lets you press Recenter (C / ZR) to put the camera back behind you."
+    },
+    {
+      "key": "recenter",
+      "kind": "key",
+      "name": "Recenter Camera",
+      "default": "c",
+      "section": "Zoom & Controls",
+      "help": "Puts the camera back behind you. In the Single-Stick modes you also hold it to look around or press it twice to zoom.",
+      "visible_when": {
+        "any": [
+          {
+            "option": "recenter_enabled",
+            "equals": true
+          },
+          {
+            "option": "single_stick",
+            "not_equals": "off"
+          }
+        ]
+      }
+    },
+    {
+      "key": "magnet",
+      "kind": "choice",
+      "name": "Magnet Style",
+      "values": [
+        "orbit",
+        "direct",
+        "off"
+      ],
+      "value_names": {
+        "orbit": "Cosmic Orbit",
+        "direct": "Direct Pull",
+        "off": "Off"
+      },
+      "default": "orbit",
+      "section": "Magnetic Star Bits",
+      "help": "How nearby Star Bits fly to you."
+    },
+    {
+      "key": "magnet_radius",
+      "kind": "number",
+      "name": "Magnet Radius",
+      "min": 400,
+      "max": 1400,
+      "step": 50,
+      "default": 800,
+      "display": "slider",
+      "section": "Magnetic Star Bits",
+      "help": "How close Star Bits have to be. It reaches farther while you're flying from a Launch Star.",
+      "visible_when": {
+        "option": "magnet",
+        "not_equals": "off"
+      }
+    },
+    {
+      "key": "magnet_burst",
+      "kind": "toggle",
+      "name": "Spin Burst",
+      "default": true,
+      "section": "Magnetic Star Bits",
+      "help": "Spinning makes the magnet reach 50% farther for a moment.",
+      "visible_when": {
+        "option": "magnet",
+        "not_equals": "off"
+      }
+    },
+    {
+      "key": "magnet_walls",
+      "kind": "toggle",
+      "name": "Respect Walls",
+      "default": true,
+      "section": "Magnetic Star Bits",
+      "help": "Star Bits behind a wall stay where they are.",
+      "visible_when": {
+        "option": "magnet",
+        "not_equals": "off"
+      }
+    },
+    {
+      "key": "pull_stars",
+      "kind": "choice",
+      "name": "Pull Stars",
+      "values": [
+        "lock",
+        "aim",
+        "cursor"
+      ],
+      "value_names": {
+        "lock": "Smart Lock-On",
+        "aim": "Center Crosshair",
+        "cursor": "Classic Cursor"
+      },
+      "default": "lock",
+      "section": "Interactions",
+      "help": "Look toward a Pull Star to lock on, aim right at it, or use the pointer. Classic Cursor also keeps the original first-person view."
+    },
+    {
+      "key": "pull_input",
+      "kind": "choice",
+      "name": "Pull Star Input",
+      "values": [
+        "tap",
+        "hold"
+      ],
+      "value_names": {
+        "tap": "Tap to Zip",
+        "hold": "Hold A"
+      },
+      "default": "tap",
+      "section": "Interactions",
+      "help": "Press A once to get pulled all the way, or hold it for as long as you want to be pulled. Crouch or spin to let go.",
+      "visible_when": {
+        "option": "pull_stars",
+        "not_equals": "cursor"
+      }
+    },
+    {
+      "key": "sling_pods",
+      "kind": "choice",
+      "name": "Sling Pods & Webs",
+      "values": [
+        "push",
+        "pull",
+        "cursor"
+      ],
+      "value_names": {
+        "push": "Direct Stick + Arc",
+        "pull": "Pull-Back Stick + Arc",
+        "cursor": "Classic Cursor"
+      },
+      "default": "push",
+      "section": "Interactions",
+      "help": "Push the stick where you want to go, pull it back like a slingshot, or drag with the pointer."
+    },
+    {
+      "key": "bubbles",
+      "kind": "choice",
+      "name": "Bubble Steering",
+      "values": [
+        "direct",
+        "cursor"
+      ],
+      "value_names": {
+        "direct": "Direct Breeze",
+        "cursor": "Classic Cursor"
+      },
+      "default": "direct",
+      "section": "Interactions",
+      "help": "Steer with the stick and hold A to blow harder, or point and blow like in the original."
+    },
+    {
+      "key": "cannons",
+      "kind": "choice",
+      "name": "Cannon Aiming",
+      "values": [
+        "direct",
+        "cursor"
+      ],
+      "value_names": {
+        "direct": "First-Person Free Aim",
+        "cursor": "Classic Cursor"
+      },
+      "default": "direct",
+      "section": "Interactions",
+      "help": "Look down the barrel and shoot at the middle of the screen, or aim with the pointer."
+    },
+    {
+      "key": "bit_assist",
+      "kind": "choice",
+      "name": "Star Bit Aim Assist",
+      "values": [
+        "lock",
+        "centre",
+        "off"
+      ],
+      "value_names": {
+        "lock": "Smart Soft-Lock",
+        "centre": "Center Only",
+        "off": "Off"
+      },
+      "default": "lock",
+      "section": "Interactions",
+      "help": "Helps Star Bits hit what you're looking at, or just throws them at the middle. Hold the throw button to feed a Hungry Luma."
+    },
+    {
+      "key": "reticle",
+      "kind": "choice",
+      "name": "Aiming Ring",
+      "values": [
+        "smart",
+        "always",
+        "off"
+      ],
+      "value_names": {
+        "smart": "Smart",
+        "always": "Always",
+        "off": "Off"
+      },
+      "default": "smart",
+      "section": "Interactions",
+      "help": "Smart only shows it when you throw or aim at something."
+    },
+    {
+      "key": "cues",
+      "kind": "toggle",
+      "name": "Subtle Haptics & Sounds",
+      "default": true,
+      "section": "Interactions",
+      "help": "Small sounds and rumbles when you lock on, stretch a Sling Pod, zoom or recenter."
+    },
+    {
+      "key": "motion_blur",
+      "kind": "choice",
+      "name": "Motion Blur",
+      "values": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "value_names": {
+        "off": "Off",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "default": "low",
+      "section": "Picture",
+      "help": "Blurs the picture when the camera moves. Your character stays sharp. Reduce Motion turns this off."
+    },
+    {
+      "key": "motion_blur_objects",
+      "kind": "toggle",
+      "name": "Blur Moving Objects",
+      "default": false,
+      "section": "Picture",
+      "help": "Also blurs enemies and platforms when they move. Needs temporal upscaling (FSR or DLSS) in Graphics.",
+      "visible_when": {
+        "option": "motion_blur",
+        "not_equals": "off"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "base"
+    }
+  ],
+  "code": {
+    "platforms": ["windows-x64", "linux-x64", "linux-arm64", "macos-arm64", "macos-x64", "android-arm64", "android-x64"]
+  }
+}

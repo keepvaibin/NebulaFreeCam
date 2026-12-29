@@ -1,0 +1,110 @@
+{
+ "harness": 1,
+ "name": "star-bits-fixed-camera",
+ "about": "And the nearest one where the game frames the room",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "EggStarGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 20,
+   "call": "MR::addStarPiece",
+   "signature": "void(int)",
+   "args": [
+    90
+   ],
+   "fact": "bits"
+  },
+  {
+   "at": 90,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 130,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 150,
+   "controller": {
+    "number": 1,
+    "frames": 100,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 180,
+   "picture": "p180"
+  },
+  {
+   "at": 310,
+   "picture": "p310"
+  },
+  {
+   "at": 320,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "mark",
+   "is": 1,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:Kuribo#5"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

@@ -1,0 +1,125 @@
+{
+ "harness": 1,
+ "name": "sling-pod-arc",
+ "about": "A pod throws as far as its dots go",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 90,
+   "controller": {
+    "number": 1,
+    "frames": 70,
+    "left": [
+     0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 160,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0.7,
+     0.7
+    ]
+   }
+  },
+  {
+   "at": 200,
+   "controller": {
+    "number": 1,
+    "frames": 24,
+    "left": [
+     0.7,
+     0.7
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 240,
+   "picture": "p240"
+  },
+  {
+   "at": 400,
+   "picture": "p400"
+  },
+  {
+   "at": 420,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.flight",
+   "field": "c",
+   "at_least": -300,
+   "when": "last"
+  },
+  {
+   "fact": "mod.nebula-free-cam.flight",
+   "field": "c",
+   "at_most": 300,
+   "when": "last"
+  },
+  {
+   "fact": "mod.nebula-free-cam.flight",
+   "field": "b",
+   "at_least": 600,
+   "when": "any"
+  },
+  {
+   "fact": "mod.nebula-free-cam.sling_pointer",
+   "field": "a",
+   "at_least": 100,
+   "when": "all"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:SpaceCocoon#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

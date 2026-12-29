@@ -1,0 +1,117 @@
+{
+ "harness": 1,
+ "name": "sling-pod",
+ "about": "A Sling Pod is aimed with the stick and let fly with A",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 90,
+   "controller": {
+    "number": 1,
+    "frames": 70,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 160,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0.7,
+     0.7
+    ]
+   }
+  },
+  {
+   "at": 200,
+   "controller": {
+    "number": 1,
+    "frames": 24,
+    "left": [
+     0.7,
+     0.7
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 140,
+   "picture": "p140"
+  },
+  {
+   "at": 280,
+   "picture": "p280"
+  },
+  {
+   "at": 400,
+   "picture": "p400"
+  },
+  {
+   "at": 420,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 1,
+   "when": "any"
+  },
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 2,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:SpaceCocoon#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

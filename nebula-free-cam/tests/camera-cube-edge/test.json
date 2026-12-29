@@ -1,0 +1,125 @@
+{
+ "harness": 1,
+ "name": "camera-cube-edge",
+ "about": "Over the edge of a cube: up turns a quarter with the player, and the camera stays ours",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "CosmosGardenGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "player": {
+  "position": [
+   1227,
+   13130,
+   -32956
+  ]
+ },
+ "save": {
+  "spin": true
+ },
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 210,
+   "controller": {
+    "number": 1,
+    "frames": 400,
+    "left": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 335,
+   "picture": "p335"
+  },
+  {
+   "at": 470,
+   "picture": "p470"
+  },
+  {
+   "at": 605,
+   "picture": "p605"
+  },
+  {
+   "at": 620,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    150,
+    600
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "kind",
+   "is": 22,
+   "when": "all",
+   "frames": [
+    150,
+    600
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "upy",
+   "near": 1,
+   "when": "all",
+   "frames": [
+    150,
+    200
+   ],
+   "within": 0.1
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "upx",
+   "near": 1,
+   "when": "all",
+   "frames": [
+    480,
+    600
+   ],
+   "within": 0.02
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ]
+}

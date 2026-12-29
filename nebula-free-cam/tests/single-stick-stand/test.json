@@ -1,0 +1,165 @@
+{
+ "harness": 1,
+ "name": "single-stick-stand",
+ "about": "Holding C on a jump stand turns the camera, and never the player",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off",
+    "single_stick": "hold_c"
+   }
+  }
+ ],
+ "stage": {
+  "name": "FactoryGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 90,
+   "controller": {
+    "number": 1,
+    "frames": 12,
+    "hold": [
+     "LS"
+    ]
+   }
+  },
+  {
+   "at": 102,
+   "controller": {
+    "number": 1,
+    "frames": 50,
+    "hold": [
+     "LS"
+    ],
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 152,
+   "controller": {
+    "number": 1,
+    "frames": 10,
+    "hold": [
+     "LS"
+    ]
+   }
+  },
+  {
+   "at": 162,
+   "controller": {
+    "number": 1,
+    "frames": 60,
+    "hold": [
+     "LS"
+    ],
+    "left": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 222,
+   "controller": {
+    "number": 1,
+    "frames": 8,
+    "hold": [
+     "LS"
+    ]
+   }
+  },
+  {
+   "at": 260,
+   "controller": {
+    "number": 1,
+    "frames": 60,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 180,
+   "picture": "p180"
+  },
+  {
+   "at": 320,
+   "picture": "p320"
+  },
+  {
+   "at": 340,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "pos",
+   "near": [
+    3235,
+    -2667,
+    -31222
+   ],
+   "within": 125,
+   "when": "all",
+   "frames": [
+    100,
+    255
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "pos",
+   "far": [
+    3235,
+    -2667,
+    -31222
+   ],
+   "beyond": 200,
+   "when": "last",
+   "frames": [
+    318,
+    335
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:JumpStand#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

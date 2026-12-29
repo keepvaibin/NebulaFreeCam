@@ -1,0 +1,110 @@
+{
+ "harness": 1,
+ "name": "fixed-camera-pan",
+ "about": "The game films the festival's square from one spot: left alone, its pan plays to the end",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "PeachCastleGardenGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "save": {
+  "spin": true
+ },
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 60,
+   "controller": {
+    "number": 1,
+    "frames": 450,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 240,
+   "picture": "p240"
+  },
+  {
+   "at": 300,
+   "picture": "p300"
+  },
+  {
+   "at": 340,
+   "picture": "p340"
+  },
+  {
+   "at": 400,
+   "picture": "p400"
+  },
+  {
+   "at": 520,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    100,
+    240
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 13,
+   "when": "all",
+   "frames": [
+    256,
+    340
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    365,
+    515
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ]
+}

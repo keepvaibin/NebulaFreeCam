@@ -1,0 +1,165 @@
+{
+ "harness": 1,
+ "name": "cocoon-coins",
+ "about": "Star Bits free the coins from their cocoons",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 3
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 20,
+   "call": "MR::addStarPiece",
+   "signature": "void(int)",
+   "args": [
+    90
+   ],
+   "fact": "bits"
+  },
+  {
+   "at": 215,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -54875,
+     -28760,
+     -40790
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 300,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 324,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 348,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 372,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 396,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 420,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 444,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 370,
+   "picture": "p370"
+  },
+  {
+   "at": 510,
+   "picture": "p510"
+  },
+  {
+   "at": 520,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cocoon",
+   "count": 3
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "position": [
+   -54513,
+   -27100,
+   -40778
+  ]
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

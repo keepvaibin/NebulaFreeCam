@@ -1,0 +1,107 @@
+{
+ "harness": 1,
+ "name": "fixed-camera-look",
+ "about": "A look during that pan takes the camera over at once, and it stays the player's",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "PeachCastleGardenGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "save": {
+  "spin": true
+ },
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 60,
+   "controller": {
+    "number": 1,
+    "frames": 450,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 265,
+   "picture": "p265"
+  },
+  {
+   "at": 270,
+   "controller": {
+    "number": 1,
+    "frames": 30,
+    "right": [
+     0.7,
+     0
+    ]
+   }
+  },
+  {
+   "at": 285,
+   "picture": "p285"
+  },
+  {
+   "at": 330,
+   "picture": "p330"
+  },
+  {
+   "at": 520,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 13,
+   "when": "all",
+   "frames": [
+    256,
+    268
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "yield",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    274,
+    515
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ]
+}

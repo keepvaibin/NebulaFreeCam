@@ -1,0 +1,169 @@
+{
+ "harness": 1,
+ "name": "menu-cursor",
+ "about": "A menu opens without the hand; the mouse brings it out, and five seconds of rest put it away",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "EggStarGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "mouse": {
+    "plug": true
+   }
+  },
+  {
+   "at": 60,
+   "hold": [
+    "PLUS"
+   ],
+   "frames": 3
+  },
+  {
+   "at": 110,
+   "mouse": {
+    "at": [
+     0.6499999999999999,
+     0.5
+    ],
+    "frames": 8
+   }
+  },
+  {
+   "at": 118,
+   "mouse": {
+    "at": [
+     0.8,
+     0.7
+    ],
+    "frames": 8
+   }
+  },
+  {
+   "at": 126,
+   "mouse": {
+    "at": [
+     0.2,
+     0.3
+    ],
+    "frames": 8
+   }
+  },
+  {
+   "at": 134,
+   "mouse": {
+    "at": [
+     0.35,
+     0.5
+    ],
+    "frames": 8
+   }
+  },
+  {
+   "at": 142,
+   "mouse": {
+    "at": [
+     0.5,
+     0.7
+    ],
+    "frames": 8
+   }
+  },
+  {
+   "at": 490,
+   "hold": [
+    "PLUS"
+   ],
+   "frames": 3
+  },
+  {
+   "at": 200,
+   "picture": "p200"
+  },
+  {
+   "at": 360,
+   "picture": "p360"
+  },
+  {
+   "at": 540,
+   "picture": "p540"
+  },
+  {
+   "at": 560,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.cursor",
+   "field": "a",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    112,
+    440
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cursor",
+   "field": "a",
+   "is": 1,
+   "when": "all",
+   "frames": [
+    30,
+    108
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cursor",
+   "field": "a",
+   "is": 1,
+   "when": "all",
+   "frames": [
+    460,
+    488
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cursor",
+   "field": "a",
+   "is": 1,
+   "when": "all",
+   "frames": [
+    530,
+    560
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "save": {
+  "spin": true
+ },
+ "device": "keyboard"
+}

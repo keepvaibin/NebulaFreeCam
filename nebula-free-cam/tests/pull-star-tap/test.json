@@ -1,0 +1,139 @@
+{
+ "harness": 1,
+ "name": "pull-star-tap",
+ "about": "A tap flies all the way to a Pull Star; Z lets go",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 5,
+   "look": [
+    0.6,
+    0
+   ],
+   "frames": 3
+  },
+  {
+   "at": 40,
+   "look": [
+    -3.5,
+    3.73
+   ],
+   "frames": 16
+  },
+  {
+   "at": 80,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 150,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 230,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 330,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 180,
+   "picture": "p180"
+  },
+  {
+   "at": 300,
+   "picture": "p300"
+  },
+  {
+   "at": 420,
+   "picture": "p420"
+  },
+  {
+   "at": 440,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "lock",
+   "is": 1,
+   "when": "any"
+  },
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "grabs",
+   "is": 2,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:GCaptureTarget#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

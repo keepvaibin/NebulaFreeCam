@@ -1,0 +1,167 @@
+{
+ "harness": 1,
+ "name": "cannon-upright",
+ "about": "A cannon that points straight up aims all over the sky",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "BattleShipGalaxy",
+  "scenario": 2
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 150,
+   "controller": {
+    "number": 1,
+    "frames": 100,
+    "left": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 270,
+   "controller": {
+    "number": 1,
+    "frames": 100,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 390,
+   "controller": {
+    "number": 1,
+    "frames": 200,
+    "left": [
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 600,
+   "controller": {
+    "number": 1,
+    "frames": 160,
+    "left": [
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "at": 780,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 320,
+   "picture": "p320"
+  },
+  {
+   "at": 560,
+   "picture": "p560"
+  },
+  {
+   "at": 860,
+   "picture": "p860"
+  },
+  {
+   "at": 900,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.barrel",
+   "field": "b",
+   "is": 1,
+   "when": "all",
+   "frames": [
+    100,
+    778
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.barrel",
+   "field": "a",
+   "at_most": 90.1,
+   "when": "all",
+   "frames": [
+    100,
+    778
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.barrel",
+   "field": "a",
+   "at_least": 85,
+   "when": "all",
+   "frames": [
+    500,
+    590
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.cam",
+   "field": "unseen",
+   "is": 1,
+   "when": "all",
+   "frames": [
+    100,
+    778
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "position": [
+   36137.490000000005,
+   -19046.32,
+   36497.61
+  ]
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

@@ -1,0 +1,1611 @@
+{
+ "harness": 1,
+ "name": "magnet-off",
+ "about": "The magnet switched off while Star Bits circle: they all come home",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "CosmosGardenGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 40,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -28372,
+     21167,
+     -29441
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 54,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 63,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 72,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 76,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 81,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 90,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 99,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 108,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 112,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 117,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 126,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 135,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 144,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 148,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 153,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 170,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -28380,
+     20702,
+     -29441
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 184,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 193,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 202,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 206,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 211,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 220,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 229,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 238,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 242,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 247,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 256,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 265,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 274,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 278,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 283,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 300,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -28380,
+     20286,
+     -29441
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 314,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 323,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 332,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 336,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 341,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 350,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 359,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 368,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 372,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 377,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 386,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 395,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 404,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 408,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 413,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 430,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -28372,
+     21685,
+     -29441
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 444,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 453,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 462,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 466,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 471,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 480,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 489,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 498,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 502,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 507,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 516,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 525,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 534,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 538,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 543,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 560,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -48178,
+     30198,
+     21742
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 574,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 583,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 592,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 596,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 601,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 610,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 619,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 628,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 632,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 637,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 646,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 655,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 664,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 668,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 673,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 690,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -48178,
+     30198,
+     21635
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 704,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 713,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 722,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 726,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 731,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 740,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 749,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 758,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 762,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 767,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 776,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 785,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 794,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 798,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 803,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 820,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -48178,
+     30198,
+     21869
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 834,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "at": 843,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.48,
+     0.88
+    ]
+   }
+  },
+  {
+   "at": 852,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 856,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.84,
+     0.54
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 861,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     1.0,
+     0.07
+    ]
+   }
+  },
+  {
+   "at": 870,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.91,
+     -0.42
+    ]
+   }
+  },
+  {
+   "at": 879,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     0.6,
+     -0.8
+    ]
+   }
+  },
+  {
+   "at": 888,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 892,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     0.14,
+     -0.99
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 897,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.35,
+     -0.94
+    ]
+   }
+  },
+  {
+   "at": 906,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.76,
+     -0.65
+    ]
+   }
+  },
+  {
+   "at": 915,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.98,
+     -0.21
+    ]
+   }
+  },
+  {
+   "at": 924,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 928,
+   "controller": {
+    "number": 1,
+    "frames": 5,
+    "left": [
+     -0.96,
+     0.28
+    ],
+    "triggers": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 933,
+   "controller": {
+    "number": 1,
+    "frames": 9,
+    "left": [
+     -0.71,
+     0.71
+    ]
+   }
+  },
+  {
+   "at": 985,
+   "settings": "mods"
+  },
+  {
+   "select": {
+    "mod": "nebula-free-cam"
+   }
+  },
+  {
+   "press": "S.DETAILS"
+  },
+  {
+   "wait": {
+    "screen": "mod_page"
+   }
+  },
+  {
+   "at": 1070,
+   "row": "Magnet Style"
+  },
+  {
+   "at": 1075,
+   "key": "left"
+  },
+  {
+   "at": 1090,
+   "picture": "off"
+  },
+  {
+   "at": 1095,
+   "key": "esc"
+  },
+  {
+   "at": 1115,
+   "key": "esc"
+  },
+  {
+   "at": 1135,
+   "key": "enter"
+  },
+  {
+   "at": 1165,
+   "key": "esc"
+  },
+  {
+   "at": 1190,
+   "key": "esc"
+  },
+  {
+   "at": 1207,
+   "picture": "home"
+  },
+  {
+   "at": 1240,
+   "picture": "later"
+  },
+  {
+   "at": 1300,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "bits",
+   "is": [
+    16,
+    0,
+    0,
+    16
+   ],
+   "when": "all",
+   "frames": [
+    975,
+    984
+   ]
+  },
+  {
+   "fact": "mod.nebula-free-cam.bit_home",
+   "count": 16
+  },
+  {
+   "fact": "mod.nebula-free-cam.bit_lost",
+   "absent": true
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

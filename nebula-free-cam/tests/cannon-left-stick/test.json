@@ -1,0 +1,128 @@
+{
+ "harness": 1,
+ "name": "cannon-left-stick",
+ "about": "A cannon is aimed with the left stick alone, and fires",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "KoopaJrShipLV1Galaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 250,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0.8,
+     0
+    ]
+   }
+  },
+  {
+   "at": 300,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0,
+     0.7
+    ]
+   }
+  },
+  {
+   "at": 350,
+   "controller": {
+    "number": 1,
+    "frames": 30,
+    "left": [
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 420,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 360,
+   "picture": "p360"
+  },
+  {
+   "at": 510,
+   "picture": "p510"
+  },
+  {
+   "at": 630,
+   "picture": "p630"
+  },
+  {
+   "at": 640,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 4,
+   "when": "any"
+  },
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 0,
+   "when": "all",
+   "frames": [
+    450,
+    480
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:MarioLauncher#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

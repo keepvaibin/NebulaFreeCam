@@ -1,0 +1,64 @@
+{
+  "params": [
+    {
+      "name": "rot",
+      "type": "float3",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shutter",
+      "type": "float",
+      "default": 0.0
+    },
+    {
+      "name": "trans",
+      "type": "float3",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "upfold",
+      "type": "float",
+      "default": 0.0
+    },
+    {
+      "name": "hero",
+      "type": "float3",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "tany",
+      "type": "float",
+      "default": 0.0
+    },
+    {
+      "name": "heromove",
+      "type": "float3",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "fovr",
+      "type": "float",
+      "default": 0.0
+    }
+  ],
+  "reads": [
+    "depth",
+    "motion"
+  ]
+}

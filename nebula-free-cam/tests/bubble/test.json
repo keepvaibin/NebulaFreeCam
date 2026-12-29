@@ -1,0 +1,136 @@
+{
+ "harness": 1,
+ "name": "bubble",
+ "about": "The stick blows a bubble along",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "CubeBubbleExLv1Galaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 60,
+   "controller": {
+    "number": 1,
+    "frames": 24,
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 100,
+   "controller": {
+    "number": 1,
+    "frames": 60,
+    "left": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "at": 190,
+   "controller": {
+    "number": 1,
+    "frames": 60,
+    "left": [
+     1,
+     0
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 290,
+   "controller": {
+    "number": 1,
+    "frames": 60,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 380,
+   "controller": {
+    "number": 1,
+    "frames": 50,
+    "left": [
+     -0.5,
+     0
+    ]
+   }
+  },
+  {
+   "at": 160,
+   "picture": "p160"
+  },
+  {
+   "at": 300,
+   "picture": "p300"
+  },
+  {
+   "at": 440,
+   "picture": "p440"
+  },
+  {
+   "at": 460,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 3,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "position": [
+   -9658,
+   24104,
+   -9700
+  ]
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

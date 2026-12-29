@@ -1,0 +1,134 @@
+{
+ "harness": 1,
+ "name": "sling-web",
+ "about": "A spider web throws the same way",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 3
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 215,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -54875,
+     -28760,
+     -40790
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 300,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "at": 340,
+   "controller": {
+    "number": 1,
+    "frames": 40,
+    "left": [
+     0.7,
+     0.7
+    ]
+   }
+  },
+  {
+   "at": 380,
+   "controller": {
+    "number": 1,
+    "frames": 6,
+    "left": [
+     0.7,
+     0.7
+    ],
+    "hold": [
+     "SOUTH"
+    ]
+   }
+  },
+  {
+   "at": 350,
+   "picture": "p350"
+  },
+  {
+   "at": 490,
+   "picture": "p490"
+  },
+  {
+   "at": 610,
+   "picture": "p610"
+  },
+  {
+   "at": 620,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 1,
+   "when": "any"
+  },
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "ride",
+   "is": 2,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "position": [
+   -54513,
+   -27100,
+   -40778
+  ]
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

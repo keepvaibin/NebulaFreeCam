@@ -1,0 +1,135 @@
+{
+ "harness": 1,
+ "name": "star-bits-lock",
+ "about": "Star Bits find the Goomba beside the middle of the picture",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "CosmosGardenGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 20,
+   "call": "MR::addStarPiece",
+   "signature": "void(int)",
+   "args": [
+    90
+   ],
+   "fact": "bits"
+  },
+  {
+   "at": 22,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     -150,
+     -900,
+     400
+    ]
+   ],
+   "fact": "moved"
+  },
+  {
+   "at": 70,
+   "look": [
+    1.64,
+    0
+   ],
+   "frames": 178
+  },
+  {
+   "at": 268,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 290,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 312,
+   "controller": {
+    "number": 1,
+    "frames": 60,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 320,
+   "picture": "p320"
+  },
+  {
+   "at": 410,
+   "picture": "p410"
+  },
+  {
+   "at": 420,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "mark",
+   "is": 1,
+   "when": "all",
+   "frames": [
+    240,
+    290
+   ]
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:Kuribo#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}

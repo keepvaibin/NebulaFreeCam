@@ -1,0 +1,100 @@
+{
+ "harness": 1,
+ "name": "pull-star-mouse",
+ "about": "The same with mouse and keyboard",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "StarDustGalaxy",
+  "scenario": 1
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "mouse": {
+    "plug": true
+   }
+  },
+  {
+   "at": 5,
+   "look": [
+    0.6,
+    0
+   ],
+   "frames": 3
+  },
+  {
+   "at": 40,
+   "look": [
+    -1.49,
+    1.52
+   ],
+   "frames": 10
+  },
+  {
+   "at": 80,
+   "hold": [
+    "A"
+   ],
+   "frames": 190
+  },
+  {
+   "at": 60,
+   "look": [
+    -0.43,
+    0.6
+   ],
+   "frames": 8
+  },
+  {
+   "at": 100,
+   "picture": "p100"
+  },
+  {
+   "at": 260,
+   "picture": "p260"
+  },
+  {
+   "at": 280,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.play",
+   "field": "grabs",
+   "is": 2,
+   "when": "any"
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "save": {
+  "spin": true
+ },
+ "player": {
+  "at": "class:GCaptureTarget#0"
+ }
+}

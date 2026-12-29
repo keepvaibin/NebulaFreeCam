@@ -1,0 +1,21 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # Builds and checks all seven platforms. Packing needs a copy of the game, so releases are packed locally.
+      - uses: keepvaibin/lumalink-action@v1
+        with:
+          path: nebula-free-cam
+          pack: false

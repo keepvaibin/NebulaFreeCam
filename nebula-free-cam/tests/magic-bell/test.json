@@ -1,0 +1,711 @@
+{
+ "harness": 1,
+ "name": "magic-bell",
+ "about": "Star Bits ring a bell",
+ "mods": [
+  {
+   "path": "../..",
+   "options": {
+    "motion_blur": "off"
+   }
+  }
+ ],
+ "stage": {
+  "name": "ReverseKingdomGalaxy",
+  "scenario": 2
+ },
+ "settings": [],
+ "steps": [
+  {
+   "at": 2,
+   "controller": {
+    "number": 1,
+    "plug": "xbox"
+   }
+  },
+  {
+   "at": 20,
+   "call": "MR::addStarPiece",
+   "signature": "void(int)",
+   "args": [
+    90
+   ],
+   "fact": "bits"
+  },
+  {
+   "at": 60,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved60"
+  },
+  {
+   "at": 64,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved64"
+  },
+  {
+   "at": 68,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved68"
+  },
+  {
+   "at": 72,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved72"
+  },
+  {
+   "at": 76,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved76"
+  },
+  {
+   "at": 80,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved80"
+  },
+  {
+   "at": 84,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved84"
+  },
+  {
+   "at": 88,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved88"
+  },
+  {
+   "at": 92,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved92"
+  },
+  {
+   "at": 96,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved96"
+  },
+  {
+   "at": 100,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved100"
+  },
+  {
+   "at": 104,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved104"
+  },
+  {
+   "at": 108,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved108"
+  },
+  {
+   "at": 112,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved112"
+  },
+  {
+   "at": 116,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved116"
+  },
+  {
+   "at": 120,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved120"
+  },
+  {
+   "at": 124,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved124"
+  },
+  {
+   "at": 128,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved128"
+  },
+  {
+   "at": 132,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved132"
+  },
+  {
+   "at": 136,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved136"
+  },
+  {
+   "at": 140,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved140"
+  },
+  {
+   "at": 144,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved144"
+  },
+  {
+   "at": 148,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved148"
+  },
+  {
+   "at": 152,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved152"
+  },
+  {
+   "at": 156,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved156"
+  },
+  {
+   "at": 160,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved160"
+  },
+  {
+   "at": 164,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved164"
+  },
+  {
+   "at": 168,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved168"
+  },
+  {
+   "at": 172,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved172"
+  },
+  {
+   "at": 176,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved176"
+  },
+  {
+   "at": 180,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved180"
+  },
+  {
+   "at": 184,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved184"
+  },
+  {
+   "at": 188,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved188"
+  },
+  {
+   "at": 192,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved192"
+  },
+  {
+   "at": 196,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved196"
+  },
+  {
+   "at": 200,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved200"
+  },
+  {
+   "at": 204,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved204"
+  },
+  {
+   "at": 208,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved208"
+  },
+  {
+   "at": 212,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved212"
+  },
+  {
+   "at": 216,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved216"
+  },
+  {
+   "at": 220,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved220"
+  },
+  {
+   "at": 224,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved224"
+  },
+  {
+   "at": 228,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved228"
+  },
+  {
+   "at": 232,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved232"
+  },
+  {
+   "at": 236,
+   "call": "MR::setPlayerPosAndWait",
+   "signature": "void(const Vec3f &)",
+   "args": [
+    [
+     7950,
+     -1700,
+     220
+    ]
+   ],
+   "fact": "moved236"
+  },
+  {
+   "at": 90,
+   "look": [
+    -3.004,
+    1.453
+   ],
+   "frames": 8
+  },
+  {
+   "at": 121,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 137,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 153,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 169,
+   "controller": {
+    "number": 1,
+    "frames": 4,
+    "hold": [
+     "LB"
+    ]
+   }
+  },
+  {
+   "at": 140,
+   "picture": "p140"
+  },
+  {
+   "at": 230,
+   "picture": "p230"
+  },
+  {
+   "at": 240,
+   "end": true
+  }
+ ],
+ "expect": [
+  {
+   "fact": "mod.nebula-free-cam.bell",
+   "exists": true
+  },
+  {
+   "no_log": "nebula-free-cam not started"
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "error"
+   },
+   "absent": true
+  },
+  {
+   "fact": "modlog",
+   "matching": {
+    "level": "warning"
+   },
+   "absent": true
+  }
+ ],
+ "player": {
+  "at": "class:MagicBell#0"
+ },
+ "save": {
+  "spin": true
+ },
+ "device": "pad"
+}
