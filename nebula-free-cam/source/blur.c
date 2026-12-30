@@ -1,5 +1,8 @@
 /* Motion blur: measures how the shown camera and the player moved in a step and gives it to the screen program of the
-   chosen quality (tools/make_blur.py writes them). It runs before the HUD, so nothing on the HUD ever blurs. */
+   chosen quality (tools/make_blur.py writes them). It runs before the HUD, so nothing on the HUD ever blurs.
+
+   Having a pass at all costs a copy of the whole picture, and on a tablet much more, so it is only there in the steps
+   where something would blur: a camera that stands still, a cut, a pause or a menu has none. */
 #include "nfc.h"
 
 /* The share of a 1/60 s step the shutter is open: 90, 180 and 270 degrees at 60 pictures a second. */
@@ -16,7 +19,7 @@ static int32_t no_vectors;       /* asked, and there are none: not asked again u
 static Lens last;
 static int32_t has_last;
 static uint32_t stepped, framed;  /* the last camera step, and the one the frame before saw */
-static int32_t open_now;          /* the shutter is not 0 */
+static int32_t bound;             /* the pass is there: the shutter is not 0 */
 static float picture_s = 1.0f / 60.0f; /* how long a picture lasts, of late */
 
 static int32_t wanted(void) {
@@ -43,10 +46,10 @@ static int32_t runs_here(void) {
 
 static void drop(void) {
     if (program == 0) return;
-    (void)svc.post->set(self, LUMA_DRAW_POST_WORLD, 0);
+    if (bound) (void)svc.post->set(self, LUMA_DRAW_POST_WORLD, 0);
     (void)svc.post->program_free(self, program);
     program = 0;
-    open_now = 0;
+    bound = 0;
 }
 
 static void load(int32_t quality) {
@@ -64,13 +67,16 @@ static void load(int32_t quality) {
         no_vectors = !with_vectors;
     }
     if (!with_vectors && svc.post->program(self, by_camera[quality], &program) != LUMA_OK) program = 0;
-    if (program != 0) (void)svc.post->set(self, LUMA_DRAW_POST_WORLD, program);
 }
 
 static void give(const float values[16]) {
     if (program == 0) return;
-    (void)svc.post->params(self, LUMA_DRAW_POST_WORLD, values, 16);
-    open_now = values[3] > 0.0f;
+    const int32_t blurs = values[3] > 0.0f;
+    if (blurs != bound) {
+        bound = blurs && svc.post->set(self, LUMA_DRAW_POST_WORLD, program) == LUMA_OK;
+        if (!blurs) (void)svc.post->set(self, LUMA_DRAW_POST_WORLD, 0);
+    }
+    if (bound) (void)svc.post->params(self, LUMA_DRAW_POST_WORLD, values, 16);
     if (facts_wanted()) facts_event("blur", values[3], (float)with_vectors, f_clamp(1.0f / (60.0f * picture_s), 1.0f, 8.0f));
 }
 
@@ -97,6 +103,38 @@ static float folded(V3 v) {
     }
     const int32_t a = (int32_t)(f_sat(0.5f * x + 0.5f) * 4095.0f + 0.5f), b = (int32_t)(f_sat(0.5f * y + 0.5f) * 4095.0f + 0.5f);
     return (float)(a * 4096 + b);
+}
+
+/* The picture's height in pixels; the larger guess when the game does not say, so that nothing is left out. */
+static float picture_height(void) {
+    static LumaSystemDisplay d;
+    static uint32_t read_at;
+    if (read_at == 0 || now.count - read_at > 30u) {
+        d.size = sizeof d;
+        if (svc.system->display(self, &d) != LUMA_OK) d.height = 0;
+        read_at = now.count | 1u;
+    }
+    return d.height != 0 ? (float)d.height : 2160.0f;
+}
+
+/* How far a point p of this step's lens has moved since the last one, in heights of the picture. */
+static float went(const Lens* lens, V3 p, V3 moved) {
+    const V3 before = in_lens(&last, v_add(v_add(v_mul(lens->side, p.x), v_mul(lens->up, p.y)), v_mul(lens->look, p.z)));
+    const V3 q = v_add(before, moved);
+    const float z = f_max(q.z, 1.0f), dx = q.x / z / last.tan_y - p.x / p.z / lens->tan_y, dy = q.y / z / last.tan_y - p.y / p.z / lens->tan_y;
+    return 0.5f * f_sqrt(dx * dx + dy * dy);
+}
+
+/* Whether any of the picture blurs by more than half a pixel to a side, which is where the programs begin: its rim and
+   its middle, right in front of the camera and at the horizon, and the player. */
+static int32_t shows(const Lens* lens, V3 moved, V3 hero, V3 hero_moved, float shutter) {
+    const float least = 0.5f / f_max(picture_height(), 1.0f), half = 0.5f * shutter;
+    if (hero.z > 1.0f && half * went(lens, hero, hero_moved) > least) return 1;
+    for (int32_t i = 0; i < 9; i++) {
+        const V3 way = v3((float)(i % 3 - 1) * 2.4f * lens->tan_y, (float)(i / 3 - 1) * lens->tan_y, 1.0f);
+        if (half * went(lens, v_mul(way, 150.0f), moved) > least || half * went(lens, v_mul(way, 100000.0f), moved) > least) return 1;
+    }
+    return 0;
 }
 
 /* Whether the game's own camera jumped: a cutscene's next shot, or any cut while its camera is the one that shows. */
@@ -133,11 +171,13 @@ void blur_step(void) {
             const V3 moved = in_lens(&last, step);
             const V3 hero = in_lens(&lens, v_sub(now.center, lens.eye));
             const V3 hero_moved = in_lens(&last, v_sub(step, now.move));
+            /* What else moves the mod can't tell, so with the game's vectors the pass stays while the scene runs. */
+            const int32_t any = with_vectors || shows(&lens, moved, hero, hero_moved, shutters[quality]);
             v[0] = (y.z - z.y) / (4.0f * w);
             v[1] = (z.x - x.z) / (4.0f * w);
             v[2] = (x.y - y.x) / (4.0f * w);
             /* The game's vectors reach back one picture, of which a step may have several: the longer the shutter. */
-            v[3] = shutters[quality] * (with_vectors ? f_clamp(1.0f / (60.0f * picture_s), 1.0f, 8.0f) : 1.0f);
+            v[3] = !any ? 0.0f : shutters[quality] * (with_vectors ? f_clamp(1.0f / (60.0f * picture_s), 1.0f, 8.0f) : 1.0f);
             v[4] = moved.x; v[5] = moved.y; v[6] = moved.z;
             v[7] = folded(in_lens(&lens, now.up));
             v[8] = hero.x; v[9] = hero.y; v[10] = hero.z;
@@ -162,7 +202,7 @@ void blur_frame(const LumaTimeNow* t) {
     if (lasted > 0.0001f && lasted < 0.1f) picture_s += (lasted - picture_s) * f_ease(lasted, 0.25f); /* what is longer is no picture but a load */
     idle = stepped == framed ? idle + 1u : 0u;
     if (idle > 0u && (t->holders != 0 || idle > 30u || scene_is_held())) {
-        if (open_now) give(shut);
+        if (bound) give(shut);
         has_last = 0;
     }
     framed = stepped;

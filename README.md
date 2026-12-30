@@ -8,7 +8,7 @@ It works with a controller, mouse and keyboard, touch, gyro and a Wii Remote.
 
 ## Install
 
-1. Download `nebula-free-cam-1.0.0.luma` from the
+1. Download `nebula-free-cam-1.0.1.luma` from the
    [Releases page](https://github.com/keepvaibin/NebulaFreeCam/releases).
 2. Drag it onto the Nebula window.
 3. Go to Settings > Mods and turn on Nebula Free Cam.
@@ -59,7 +59,7 @@ Everything is in Settings > Mods > Nebula Free Cam.
 - **Magnetic Star Bits:** how Star Bits come to you and from how far, or turn it off.
 - **Interactions:** how you aim and use Pull Stars, Sling Pods, bubbles, cannons and Star Bits. If you liked the original
   pointer controls, set any of them to *Classic Cursor*. You can mix and match.
-- **Picture:** motion blur. It's on Low by default, and Reduce Motion turns it off.
+- **Picture:** motion blur. It's off by default since it uses more GPU power, and Reduce Motion always keeps it off.
 
 ## Good to know
 

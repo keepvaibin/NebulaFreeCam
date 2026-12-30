@@ -1,5 +1,6 @@
 // Written by tools/make_blur.py; change it there.
 static const float REACH = 0.035; // the longest half blur, in picture heights
+static const float PAIRS = 6.0;
 
 float ign(float2 p) { return frac(52.9829189 * frac(dot(p, float2(0.06711056, 0.00583715)))); }
 
@@ -17,38 +18,45 @@ float3 player_up() { // unfolded from the two 12-bit halves of upfold
 }
 
 // 1 on the player's body: an upright capsule about his middle, cut above the ground he stands on.
-float body(float3 p) {
-    const float3 up = player_up();
+float body(float3 p, float3 up) {
     const float3 d = p - hero;
     const float h = dot(d, up);
     const float side = length(d - up * h);
     return (1.0 - smoothstep(75.0, 115.0, side)) * smoothstep(-64.0, -50.0, h) * (1.0 - smoothstep(110.0, 150.0, h));
 }
 
-float3 point_at(float2 uv, float z, float aspect) { // what shows at uv, in camera space
-    return float3(float2(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0) * float2(tany * aspect, tany), 1.0) * z;
+// Whether the player's body can be within the longest blur of the pixel that looks along way.
+bool close_by(float2 way) {
+    const float3 ray = float3(way, 1.0);
+    const float3 off = cross(ray, hero);
+    const float reach = 190.0 + 2.2 * REACH * tany * max(hero.z, 0.0);
+    return dot(off, off) < reach * reach * dot(ray, ray) && hero.z > -200.0;
 }
 
-// Where the point at uv was a step ago, minus uv, from the camera's move.
-float2 camera_motion(float2 uv, float z, float aspect) {
-    const float2 tans = float2(tany * aspect, tany);
-    const float3 p = point_at(uv, z, aspect);
-    const float3 b = carried(p) + lerp(trans, heromove, body(p));
-    const float2 m = b.xy / (max(b.z, 1.0) * tans) * fovr;
-    return float2(m.x * 0.5 + 0.5, 0.5 - m.y * 0.5) - uv;
-}
+float2 lens(float2 uv, float2 tans) { return float2(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0) * tans; } // the way to uv, at depth 1
 
+float2 limited(float2 v, float most) {
+    const float len = length(v);
+    return len > most ? v * (most / len) : v;
+}
 static const float SHUTTER = 0.5; // at one picture a step; blur.c gives more where it expects a step to have more
+
+// Where a still point at uv was a step ago, minus uv, from the camera's move.
+float2 camera_motion(float2 uv, float z, float2 tans, float3 move) {
+    const float2 way = lens(uv, tans);
+    const float3 was = carried(float3(way, 1.0)) * z + move;
+    return (was.xy / max(was.z, 1.0) * fovr - way) * float2(0.5, -0.5) / tans;
+}
 
 // What the rim of the picture says, away from the player. x: the pictures a step has. The vectors reach back one picture,
 // so this is the camera's own motion against theirs, by least squares over still scenery; a camera that stands still
 // can't tell, and blur.c's expectation holds. y: 1 where there are no vectors at all while the camera moves, which is
 // upscaling switched off after this program was made.
-float2 rim(float aspect) {
-    const float2 at[6] = { float2(0.06, 0.08), float2(0.94, 0.08), float2(0.06, 0.5), float2(0.94, 0.5), float2(0.3, 0.05), float2(0.7, 0.05) };
+float2 rim(float2 tans) {
+    const float2 at[3] = { float2(0.06, 0.3), float2(0.94, 0.3), float2(0.5, 0.05) };
     float both = 0.0, theirs = 0.0, mine = 0.0;
-    for (int i = 0; i < 6; i++) {
-        const float2 m = motion(at[i]), c = camera_motion(at[i], depth(at[i]), aspect);
+    for (int i = 0; i < 3; i++) {
+        const float2 m = motion(at[i]), c = camera_motion(at[i], depth(at[i]), tans, trans);
         both += dot(c, m);
         theirs += dot(m, m);
         mine += dot(c, c);
@@ -62,72 +70,55 @@ float2 rim(float aspect) {
 
 float opened(float2 around) { return SHUTTER * around.x; } // the shutter, in pictures
 
-// The game's motion of each surface, back one picture. The player keeps the move measured for him (of a step, so a share
-// of it here), and stays as sharp as with the camera's own motion; so does everything where the vectors are missing.
-float2 velocity(float2 uv, float z, float aspect, float2 around) {
-    if (around.y > 0.5) return camera_motion(uv, z, aspect) / around.x;
-    const float own = body(point_at(uv, z, aspect));
-    const float2 m = motion(uv);
-    return own > 0.0 ? lerp(m, camera_motion(uv, z, aspect) / around.x, own) : m;
-}
-
-// Half the blur at uv, in pixels.
-float2 spread(float2 uv, float z, float2 size, float scale, float2 around) {
-    const float2 v = velocity(uv, z, size.x / size.y, around) * size * scale;
-    const float len = length(v), most = REACH * size.y;
-    return len > most ? v * (most / len) : v;
-}
-
 float4 post(PostIn i) {
     const float4 here = scene_texel(i.pixel);
     if (shutter <= 0.0) return here;
-    const float2 size = float2(i.size);
-    const float2 pixel = float2(i.pixel);
-    const float2 around = rim(size.x / size.y);
-    const float scale = 0.5 * opened(around);
-    const float zc = depth(i.uv);
-    const float2 vc = spread(i.uv, zc, size, scale, around);
-    const float lc = length(vc);
-    const float noise = ign(pixel);
-
-    // The longest velocity near that reaches here.
-    float2 vm = vc;
-    float lm = lc;
+    const float2 size = float2(i.size), inv_size = 1.0 / size;
+    const float2 tans = float2(tany * size.x * inv_size.y, tany);
+    const float2 around = rim(tans);
+    const float2 scale = 0.5 * opened(around) * size; // from a picture's motion to half the blur, in pixels
     const float reach = REACH * size.y;
-    for (int r = 0; r < 3; r++) {
-        const float far = reach * (float(r) + 0.35 + 0.65 * frac(noise + 0.37 * float(r))) / 3.0;
-        for (int a = 0; a < 6; a++) {
-            const float turn = 6.2831853 * (float(a) + noise + 0.5 * float(r)) / 6.0;
-            const float2 uv = saturate(i.uv + float2(cos(turn), sin(turn)) * far / size);
-            const float z = depth(uv);
-            const float2 v = spread(uv, z, size, scale, around);
-            const float l = length(v);
-            if (l > lm && l + 1.5 >= far) { vm = v; lm = l; }
+
+    // The game's motion of this surface, back one picture. The player keeps the move measured for him (of a step, so a
+    // share of it here), and stays as sharp as with the camera's own motion; so does everything where the vectors are missing.
+    const bool missing = around.y > 0.5;
+    const float zc = depth(i.uv);
+    const float2 way = lens(i.uv, tans);
+    float own = 0.0;
+    if (close_by(way)) own = body(float3(way, 1.0) * zc, player_up());
+    float2 v = motion(i.uv);
+    if (missing || own > 0.0) v = lerp(v, camera_motion(i.uv, zc, tans, lerp(trans, heromove, own)) / around.x, missing ? 1.0 : own);
+    v = limited(v * scale, reach);
+    float len = length(v);
+
+    // What passes by faster and reaches here: four places around, turned from pixel to pixel.
+    const float noise = ign(float2(i.pixel));
+    if (own < 0.5 && !missing) {
+        const float turn = 1.5707963 * noise, far = reach * (0.15 + 0.7 * frac(noise * 7.0));
+        const float2 one = float2(cos(turn), sin(turn)) * far;
+        const float2 to[4] = { one, -one, float2(-one.y, one.x), float2(one.y, -one.x) };
+        for (int a = 0; a < 4; a++) {
+            const float2 m = limited(motion(saturate(i.uv + to[a] * inv_size)) * scale, reach);
+            const float l = length(m);
+            if (l > len && l + 1.5 >= far) { v = m; len = l; }
         }
     }
-    if (lm < 0.5) return here;
+    if (len < 0.5) return here;
 
-    const float3 centre = here.rgb * here.rgb; // near enough linear light, and back by a root
-    const float2 own = lc > 0.5 ? vc : vm;
-    const float soft = 1.0 / max(0.035 * zc, 4.0); // depth counts as other over some hundredths of the distance
+    const float2 stride = v * inv_size;
+    const float strict = 1.5 / len; // nothing at all from what stands still
     float4 sum = 0.0;
-    for (int k = 0; k < 12; k++) {
-        const float t = (float(k) + noise) / float(12);
-        const float2 off = ((k & 1) ? own : vm) * t;
-        const float far = length(off);
-        const float2 ua = saturate(i.uv + off / size), ub = saturate(i.uv - off / size);
-        const float za = depth(ua), zb = depth(ub);
-        const float la = length(spread(ua, za, size, scale, around)), lb = length(spread(ub, zb, size, scale, around));
-        // x: the sample lies behind, so this pixel's own blur must reach it; y: it lies in front, so its must reach here.
-        const float2 da = saturate(0.5 + float2(soft, -soft) * (za - zc)), db = saturate(0.5 + float2(soft, -soft) * (zb - zc));
-        // A pixel wide at the end; nothing at all from what stands still.
-        const float2 sa = saturate(float2(lc, la) - far + saturate(float2(lc, la))), sb = saturate(float2(lc, lb) - far + saturate(float2(lc, lb)));
-        float wa = dot(da, sa), wb = dot(db, sb);
-        const bool behind = za > zb, faster = lb > la;
-        const float ka = (behind && faster) ? wb : wa, kb = (behind || faster) ? wb : wa;
+    for (int k = 0; k < 6; k++) {
+        const float2 off = stride * ((float(k) + noise) / PAIRS);
+        const float2 ua = saturate(i.uv + off), ub = saturate(i.uv - off);
+        float2 w = 1.0; // how far a sample moves as this blur does
+        if (!missing) {
+            const float2 ma = limited(motion(ua) * scale, reach) - v, mb = limited(motion(ub) * scale, reach) - v;
+            w = 1.0 - saturate(strict * float2(length(ma), length(mb)) - 0.5);
+        }
         const float3 ca = scene(ua).rgb, cb = scene(ub).rgb;
-        sum += ka * float4(ca * ca, 1.0) + kb * float4(cb * cb, 1.0);
+        sum += float4(ca * ca, 1.0) * w.x + float4(cb * cb, 1.0) * w.y;
     }
-    sum *= 0.5 / float(12);
-    return float4(sqrt(max(sum.rgb + (1.0 - saturate(sum.a)) * centre, 0.0)), here.a);
+    sum *= 0.5 / PAIRS;
+    return float4(sqrt(max(sum.rgb + (1.0 - saturate(sum.a)) * here.rgb * here.rgb, 0.0)), here.a); // the rest is what it passes over
 }

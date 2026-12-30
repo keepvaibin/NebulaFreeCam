@@ -1,7 +1,7 @@
 {
   "format": "1.2",
   "id": "nebula-free-cam",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Nebula Free Cam",
   "summary": "A free camera that turns with gravity, Star Bits that fly to you, and no pointer needed.",
   "icon": "media/icon.png",
@@ -417,9 +417,9 @@
         "medium": "Medium",
         "high": "High"
       },
-      "default": "low",
+      "default": "off",
       "section": "Picture",
-      "help": "Blurs the picture when the camera moves. Your character stays sharp. Reduce Motion turns this off."
+      "help": "Blurs the picture when the camera moves. Your character stays sharp. It uses more GPU power, so leave it off if the game runs slow. Reduce Motion turns this off."
     },
     {
       "key": "motion_blur_objects",
